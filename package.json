@@ -12,7 +12,7 @@
     "publisher": "AdhamMohamedKhairy",
     "repository": {
         "type": "git",
-        "url": "https://github.com/AdhamMohamedKhairy/lock-in-timer"
+        "url": "https://github.com/AdhamMohamedKhairy/instawikipedia"
     },
     "activationEvents": [],
     "main": "./extension.js",
