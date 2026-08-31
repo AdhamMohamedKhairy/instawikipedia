@@ -9,6 +9,11 @@
   "categories": [
     "Other"
   ],
+  "publisher": "AdhamMohamedKhairy",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AdhamMohamedKhairy/lock-in-timer"
+  },
   "activationEvents": [],
   "main": "./extension.js",
   "contributes": {
