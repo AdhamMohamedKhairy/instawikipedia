@@ -4,7 +4,7 @@ after downloading the extention. <br>
 
 enter the command ">wiki" in the search bar<br>
 
-![command](c.png)<br>
+![command](o.png)<br>
 
 enter your prompt <br>
 
