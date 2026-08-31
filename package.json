@@ -1,42 +1,45 @@
 {
-  "name": "instawikipedia",
-  "displayName": "instawikipedia",
-  "description": "",
-  "version": "0.0.1",
-  "engines": {
-    "vscode": "^1.134.0"
-  },
-  "categories": [
-    "Other"
-  ],
-  "publisher": "AdhamMohamedKhairy",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/AdhamMohamedKhairy/lock-in-timer"
-  },
-  "activationEvents": [],
-  "main": "./extension.js",
-  "contributes": {
-    "commands": [{
-      "command": "instawikipedia.wiki",
-      "title": "wiki"
-    }]
-  },
-  "scripts": {
-    "lint": "eslint .",
-    "pretest": "npm run lint",
-    "test": "vscode-test"
-  },
-  "devDependencies": {
-    "@types/vscode": "^1.134.0",
-    "@types/mocha": "^10.0.10",
-    "@types/node": "24.x",
-    "eslint": "^10.5.0",
-    "@vscode/test-cli": "^0.0.15",
-    "@vscode/test-electron": "^3.0.0"
-  },
-  "overrides": {
-    "diff": "^8.0.4",
-    "serialize-javascript": "^7.0.6"
-  }
+    "name": "instawikipedia",
+    "displayName": "instawikipedia",
+    "description": "",
+    "version": "0.0.1",
+    "engines": {
+        "vscode": "^1.134.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "publisher": "AdhamMohamedKhairy",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/AdhamMohamedKhairy/lock-in-timer"
+    },
+    "activationEvents": [],
+    "main": "./extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "instawikipedia.wiki",
+                "title": "wiki"
+            }
+        ]
+    },
+    "scripts": {
+        "lint": "eslint .",
+        "pretest": "npm run lint",
+        "test": "vscode-test"
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.134.0",
+        "@types/mocha": "^10.0.10",
+        "@types/node": "24.x",
+        "eslint": "^10.5.0",
+        "@vscode/test-cli": "^0.0.15",
+        "@vscode/test-electron": "^3.0.0"
+    },
+    "overrides": {
+        "diff": "^8.0.4",
+        "serialize-javascript": "^7.0.6"
+    },
+    "license": "MIT"
 }
