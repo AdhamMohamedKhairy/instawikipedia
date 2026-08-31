@@ -13,8 +13,8 @@
   "main": "./extension.js",
   "contributes": {
     "commands": [{
-      "command": "instawikipedia.helloWorld",
-      "title": "Hello World"
+      "command": "instawikipedia.wiki",
+      "title": "wiki"
     }]
   },
   "scripts": {

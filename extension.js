@@ -1,33 +1,65 @@
-// The module 'vscode' contains the VS Code extensibility API
-// Import the module and reference it with the alias vscode in your code below
 const vscode = require('vscode');
-
-// This method is called when your extension is activated
-// Your extension is activated the very first time the command is executed
 
 /**
  * @param {vscode.ExtensionContext} context
  */
-function activate(context) {
 
-	// Use the console to output diagnostic information (console.log) and errors (console.error)
-	// This line of code will only be executed once when your extension is activated
-	console.log('Congratulations, your extension "instawikipedia" is now active!');
+async function search(query) {
+	const endpoint = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&format=json&origin=*`
+	try {
+		const fetched = await fetch(endpoint, {
+			headers: {
+				'User-Agent': 'MyVSCodeExtension/1.0 (your-email@example.com)'
+			}
+		})
+		const data = await fetched.json()
+		return data.query.search
+	} catch (error) {
+		console.error("Search error:", error)
+		vscode.window.showErrorMessage(`Wikipedia search failed: ${error.message}`)
+		return []
+	}
+}
 
-	// The command has been defined in the package.json file
-	// Now provide the implementation of the command with  registerCommand
-	// The commandId parameter must match the command field in package.json
-	const disposable = vscode.commands.registerCommand('instawikipedia.helloWorld', function () {
-		// The code you place here will be executed every time your command is executed
+function strip(HTML){
+	return HTML.replace(/<[^>]*>/g, '')
+}
 
-		// Display a message box to the user
-		vscode.window.showInformationMessage('Hello World from instawikipedia!');
-	});
+async function show() {
+	const input = await vscode.window.showInputBox({
+		prompt : "What do you wanna lock up",
+		placeHolder: "e.g. HTML"
+	})
 
+	if(!input) return
+
+	const results = await search(input)
+
+	if(results.length === 0){
+		vscode.window.showInformationMessage("No results found")
+	}
+
+	const items = results.map(result => ({
+		label: result.title,
+		detail: strip(result.snippet),
+		pageid: result.pageid
+	}))
+
+	const selected = await vscode.window.showQuickPick(items, {
+		placeHolder: 'Select an article to open'
+	})
+
+	if(selected){
+		const url = `https://en.wikipedia.org/?curid=${selected.pageid}`
+		vscode.env.openExternal(vscode.Uri.parse(url))
+	}
+}
+
+async function activate(context) {
+	const disposable = vscode.commands.registerCommand('instawikipedia.wiki', show)
 	context.subscriptions.push(disposable);
 }
 
-// This method is called when your extension is deactivated
 function deactivate() {}
 
 module.exports = {
